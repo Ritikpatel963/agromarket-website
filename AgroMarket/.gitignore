@@ -1,0 +1,27 @@
+/config.local.php
+
+# Environment-specific credentials and local settings
+.env
+.env.*
+!.env.example
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+/.idea/
+/.vscode/
+
+# Runtime output and temporary files
+*.log
+*.tmp
+*.temp
+*.cache
+/cache/
+/tmp/
+node_modules/
+Main/Agro/admin/vendor/
+
+# Blog images uploaded through the admin panel
+/Main/Agro/assets/img/blog/uploads/*
+!/Main/Agro/assets/img/blog/uploads/.gitkeep
