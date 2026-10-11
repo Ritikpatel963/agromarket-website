@@ -14,6 +14,9 @@ class Database
         }
 
         try {
+            $foundRowsAttribute = defined('Pdo\\Mysql::ATTR_FOUND_ROWS')
+                ? constant('Pdo\\Mysql::ATTR_FOUND_ROWS')
+                : PDO::MYSQL_ATTR_FOUND_ROWS;
             $dsn = 'mysql:host=' . AGROMARKET_MYSQL_HOST
                 . ';dbname=' . AGROMARKET_MYSQL_DATABASE
                 . ';charset=utf8mb4';
@@ -22,7 +25,7 @@ class Database
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES => false,
                 PDO::ATTR_TIMEOUT => 5,
-                PDO::MYSQL_ATTR_FOUND_ROWS => true,
+                $foundRowsAttribute => true,
             ]);
             $this->connection->exec("SET time_zone = '+00:00'");
         } catch (PDOException $exception) {
