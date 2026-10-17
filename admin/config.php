@@ -3,6 +3,7 @@
 define('ADMIN_SITE_NAME', 'AgroMarket Admin');
 
 $localConfigCandidates = [
+    dirname(__DIR__, 1) . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'config.local.php',
     dirname(__DIR__, 3) . DIRECTORY_SEPARATOR . 'config.local.php',
     dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'config.local.php',
     dirname(__DIR__, 1) . DIRECTORY_SEPARATOR . 'config.local.php',
@@ -24,7 +25,7 @@ if (!is_array($localConfig)) {
 }
 
 $mysqlHost = $localConfig['mysql_host'] ?? (getenv('AGROMARKET_MYSQL_HOST') ?: '127.0.0.1');
-$mysqlDatabase = $localConfig['mysql_database'] ?? (getenv('AGROMARKET_MYSQL_DATABASE') ?: 'agromarket_admin');
+$mysqlDatabase = $localConfig['mysql_database'] ?? (getenv('AGROMARKET_MYSQL_DATABASE') ?: 'agromarket');
 $mysqlUsername = $localConfig['mysql_username'] ?? (getenv('AGROMARKET_MYSQL_USERNAME') ?: '');
 $mysqlPassword = $localConfig['mysql_password'] ?? (getenv('AGROMARKET_MYSQL_PASSWORD') ?: '');
 

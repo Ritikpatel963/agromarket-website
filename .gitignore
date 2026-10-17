@@ -1,0 +1,7 @@
+# Agent directories
+.agents/
+agent/
+
+# Markdown documentation
+*.md
+**/*.md

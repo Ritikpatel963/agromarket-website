@@ -1,2 +1,14 @@
-RewriteEngine On
-RewriteRule ^sitemap\.xml$ sitemap.php [L]
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Front Controller: Pass through existing assets and admin
+
+    # Allow direct access to existing files, static assets, and admin
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Front Controller rewrite
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>

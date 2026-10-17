@@ -17,13 +17,20 @@ class Database
             $dsn = 'mysql:host=' . AGROMARKET_MYSQL_HOST
                 . ';dbname=' . AGROMARKET_MYSQL_DATABASE
                 . ';charset=utf8mb4';
-            $this->connection = new PDO($dsn, AGROMARKET_MYSQL_USERNAME, AGROMARKET_MYSQL_PASSWORD, [
+            $options = [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES => false,
                 PDO::ATTR_TIMEOUT => 5,
-                \Pdo\MySql::ATTR_FOUND_ROWS => true,
-            ]);
+            ];
+
+            if (defined('Pdo\\MySql::ATTR_FOUND_ROWS')) {
+                $options[\Pdo\MySql::ATTR_FOUND_ROWS] = true;
+            } elseif (defined('PDO::MYSQL_ATTR_FOUND_ROWS')) {
+                $options[PDO::MYSQL_ATTR_FOUND_ROWS] = true;
+            }
+
+            $this->connection = new PDO($dsn, AGROMARKET_MYSQL_USERNAME, AGROMARKET_MYSQL_PASSWORD, $options);
             $this->connection->exec("SET time_zone = '+00:00'");
         } catch (PDOException $exception) {
             throw new RuntimeException('Admin MySQL connection failed. Check the database settings and access permissions.', 0, $exception);
