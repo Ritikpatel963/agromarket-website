@@ -5,7 +5,20 @@
  */
 require_once dirname(__DIR__, 2) . '/config/config.php';
 
-$title = isset($pageTitle) ? htmlspecialchars($pageTitle) . ' | ' . SITE_NAME : TITLE_SUFFIX;
+$siteConfig = $GLOBALS['config'];
+$sitename = $siteConfig['site']['name'];
+$siteTagline = $siteConfig['site']['tagline'];
+$siteUrl = $siteConfig['site']['url'];
+$siteAuthor = $siteConfig['site']['author'];
+$siteDescription = $siteConfig['site']['description'];
+$sitePhone = $siteConfig['contact']['phone'];
+$siteEmail = $siteConfig['contact']['email'];
+$siteAddress = $siteConfig['contact']['address'];
+$siteHours = $siteConfig['contact']['hours'];
+$assets = $siteConfig['assets'];
+$titleSuffix = $siteConfig['title_suffix'];
+
+$title = isset($pageTitle) ? htmlspecialchars($pageTitle) . ' | ' . $sitename : $titleSuffix;
 $isAdmin = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? '')) === 'admin'
     || (isset($pageTitle) && $pageTitle === 'Admin');
 ?>
@@ -15,10 +28,13 @@ $isAdmin = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? '')) === 'admin'
         <meta charset="UTF-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="author" content="<?php echo SITE_AUTHOR; ?>">
-        <meta name="description" content="<?php echo SITE_DESCRIPTION; ?>">
+        <meta name="author" content="<?php echo $siteAuthor; ?>">
+        <meta name="description" content="<?php echo $siteDescription; ?>">
         <title><?php echo $title; ?></title>
-        <link rel="shortcut icon" href="assets/img/favicon.svg">
+
+        <!-- Browser tab icon -->
+        <link rel="shortcut icon" href="assets/img/logo/favicon.png">
+
         <link rel="stylesheet" href="assets/css/bootstrap.min.css">
         <link rel="stylesheet" href="assets/css/all.min.css">
         <link rel="stylesheet" href="assets/css/animate.css">
@@ -79,19 +95,19 @@ $isAdmin = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? '')) === 'admin'
                                 <ul class="d-xl-block">
                                     <li class="d-flex align-items-center">
                                         <div class="offcanvas__contact-icon style-2"><i class="fal fa-map-marker-alt"></i></div>
-                                        <div class="offcanvas__contact-text"><a target="_blank" href="#"><?php echo SITE_ADDRESS; ?></a></div>
+                                        <div class="offcanvas__contact-text"><a target="_blank" href="#"><?php echo $siteAddress; ?></a></div>
                                     </li>
                                     <li class="d-flex align-items-center">
                                         <div class="offcanvas__contact-icon style-2 mr-15"><i class="fal fa-envelope"></i></div>
-                                        <div class="offcanvas__contact-text"><a href="mailto:<?php echo SITE_EMAIL; ?>"><span><?php echo SITE_EMAIL; ?></span></a></div>
+                                        <div class="offcanvas__contact-text"><a href="mailto:<?php echo $siteEmail; ?>"><span><?php echo $siteEmail; ?></span></a></div>
                                     </li>
                                     <li class="d-flex align-items-center">
                                         <div class="offcanvas__contact-icon style-2 mr-15"><i class="fal fa-clock"></i></div>
-                                        <div class="offcanvas__contact-text"><a target="_blank" href="#"><?php echo SITE_HOURS; ?></a></div>
+                                        <div class="offcanvas__contact-text"><a target="_blank" href="#"><?php echo $siteHours; ?></a></div>
                                     </li>
                                     <li class="d-flex align-items-center">
                                         <div class="offcanvas__contact-icon style-2 mr-15"><i class="far fa-phone"></i></div>
-                                        <div class="offcanvas__contact-text"><a href="tel:<?php echo SITE_PHONE; ?>"><?php echo SITE_PHONE; ?></a></div>
+                                        <div class="offcanvas__contact-text"><a href="tel:<?php echo $sitePhone; ?>"><?php echo $sitePhone; ?></a></div>
                                     </li>
                                 </ul>
                                 <div class="social-icon d-flex align-items-center style-2">
@@ -147,7 +163,7 @@ $isAdmin = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? '')) === 'admin'
                                 <div class="header-btn">
                                     <span>
                                         <i class="fa-solid fa-phone-volume"></i>
-                                        <a href="tel:<?php echo SITE_PHONE; ?>"><?php echo SITE_PHONE; ?></a>
+                                        <a href="tel:<?php echo $sitePhone; ?>"><?php echo $sitePhone; ?></a>
                                     </span>
                                     <div class="header-button">
                                         <a href="contact.php" class="theme-btn-2 style-btns">Get In Touch</a>
@@ -173,7 +189,7 @@ $isAdmin = basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? '')) === 'admin'
                                 <div class="search_top d-flex align-items-center">
                                     <div class="search_logo">
                                         <a href="index.php">
-                                            <img src="assets/img/header/logo.webp" alt="<?php echo htmlspecialchars(SITE_NAME, ENT_QUOTES, 'UTF-8'); ?>">
+                                            <img src="assets/img/header/logo.webp" alt="<?php echo htmlspecialchars($sitename, ENT_QUOTES, 'UTF-8'); ?>">
                                         </a>
                                     </div>
                                     <div class="search_close">

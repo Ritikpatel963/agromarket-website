@@ -58,4 +58,27 @@ class PageController
     {
         view('project-details', ['pageTitle' => 'Project Details']);
     }
+<<<<<<< HEAD
+=======
+
+    public function checkout(): void
+    {
+        view('checkout', ['pageTitle' => 'Checkout']);
+    }
+
+    public function shopCart(): void
+    {
+        view('shop-cart', ['pageTitle' => 'Shopping Cart']);
+    }
+
+    public function shopDetails(): void
+    {
+        view('shop-details', ['pageTitle' => 'Shop Details']);
+    }
+
+    public function shopGrid(): void
+    {
+        view('shop-grid', ['pageTitle' => 'Shop']);
+    }
+>>>>>>> upstream/master
 }

@@ -1,4 +1,4 @@
-﻿<!-- Breadcrumb Section Start -->
+<!-- Breadcrumb Section Start -->
 <div class="breadcrumb-wrapper bg-cover" style="background-image: url('assets/img/breadcrumb.png');">
     <div class="top-image">
         <img src="assets/img/breadcrumb-2.jpg" alt="img">

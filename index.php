@@ -33,6 +33,13 @@ $router->get('/team', [PageController::class, 'team']);
 $router->get('/team-details', [PageController::class, 'teamDetails']);
 $router->get('/project', [PageController::class, 'project']);
 $router->get('/project-details', [PageController::class, 'projectDetails']);
+<<<<<<< HEAD
+=======
+$router->get('/checkout', [PageController::class, 'checkout']);
+$router->get('/shop-cart', [PageController::class, 'shopCart']);
+$router->get('/shop-details', [PageController::class, 'shopDetails']);
+$router->get('/shop-grid', [PageController::class, 'shopGrid']);
+>>>>>>> upstream/master
 
 // Products & Catalog
 $router->get('/product', [ProductController::class, 'index']);

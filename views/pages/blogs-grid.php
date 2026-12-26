@@ -1,4 +1,4 @@
-﻿<style>
+<style>
     .news-section-2 .news-card-items-2 .news-image {
         aspect-ratio: 9 / 11;
     }

@@ -2,6 +2,11 @@
 
 namespace App\Controllers;
 
+<<<<<<< HEAD
+=======
+use PHPMailer\PHPMailer\Exception as PHPMailerException;
+use PHPMailer\PHPMailer\PHPMailer;
+>>>>>>> upstream/master
 use PDOException;
 use RuntimeException;
 
@@ -95,6 +100,76 @@ class ContactController
             $respond(false, 'We could not save your message right now. Please try again later.', 503);
         }
 
+<<<<<<< HEAD
         $respond(true, 'Thank you. Your message has been sent successfully.');
     }
+=======
+        try {
+            $this->sendNotification($name, $email, $subject);
+        } catch (PHPMailerException|RuntimeException $e) {
+            error_log('Contact form lead was saved, but SMTP notification failed: ' . $e->getMessage());
+            $respond(false, 'Your message was saved, but we could not send a confirmation email. Please contact us directly if your request is urgent.', 503);
+        }
+
+        $respond(true, 'Thank you. Your message has been sent successfully.');
+    }
+
+    private function sendNotification(string $name, string $email, string $subject): void
+    {
+        $smtp = $GLOBALS['config']['smtp'] ?? [];
+        $replyEmail = $GLOBALS['config']['contact']['email'] ?? '';
+        $host = $smtp['host'] ?? '';
+        $username = $smtp['username'] ?? '';
+        $password = $smtp['password'] ?? '';
+        $fromEmail = $smtp['from_email'] ?? '';
+        $fromName = $smtp['from_name'] ?? 'AgroMarket';
+        $port = $smtp['port'] ?? 0;
+        $encryption = strtolower((string) ($smtp['encryption'] ?? ''));
+
+        if (
+            !is_string($host) || $host === ''
+            || !is_string($username) || $username === ''
+            || !is_string($password) || $password === ''
+            || !is_string($fromEmail) || filter_var($fromEmail, FILTER_VALIDATE_EMAIL) === false
+            || !is_string($replyEmail) || filter_var($replyEmail, FILTER_VALIDATE_EMAIL) === false
+            || !is_int($port) || $port < 1 || $port > 65535
+        ) {
+            throw new RuntimeException('Contact SMTP configuration is incomplete or invalid.');
+        }
+
+        $mail = new PHPMailer(true);
+        $mail->isSMTP();
+        $mail->Host = $host;
+        $mail->SMTPAuth = true;
+        $mail->Username = $username;
+        $mail->Password = $password;
+        $mail->Port = $port;
+        $mail->CharSet = PHPMailer::CHARSET_UTF8;
+        $mail->WordWrap = 78;
+
+        if ($encryption === 'tls') {
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        } elseif ($encryption === 'ssl') {
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+        } elseif ($encryption !== '') {
+            throw new RuntimeException('Contact SMTP encryption must be tls, ssl, or empty.');
+        }
+
+        $mail->setFrom($fromEmail, $fromName);
+        $mail->addAddress($email, $name);
+        $mail->addReplyTo($replyEmail, $GLOBALS['config']['site']['name']);
+        $mail->Subject = 'We received your message';
+        $mail->Body = implode("\n", [
+            'Hello ' . $name . ',',
+            '',
+            'Thank you for contacting AgroMarket. We have received your message and will get back to you soon.',
+            '',
+            'Your message: ' . ($subject !== '' ? $subject : 'General inquiry'),
+            '',
+            'If you did not submit this request, you can ignore this email.',
+        ]);
+
+        $mail->send();
+    }
+>>>>>>> upstream/master
 }

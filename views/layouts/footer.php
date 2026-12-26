@@ -3,7 +3,7 @@
  * views/layouts/footer.php
  * Master layout footer
  */
-$whatsappUrl = 'https://wa.me/' . preg_replace('/\D+/', '', SITE_PHONE);
+$whatsappUrl = 'https://wa.me/' . preg_replace('/\D+/', '', $sitePhone);
 ?>
 <!-- Footer Section Start -->
 <footer class="footer-section-2 footer-bg fix pb-0">
@@ -34,7 +34,7 @@ $whatsappUrl = 'https://wa.me/' . preg_replace('/\D+/', '', SITE_PHONE);
                     <div class="cont">
                         <span>call for details</span>
                         <h4>
-                            <a href="tel:<?php echo SITE_PHONE; ?>" class="footer-phone-number" style="white-space: nowrap;">&nbsp;<?php echo SITE_PHONE; ?></a>
+                            <a href="tel:<?php echo $sitePhone; ?>" class="footer-phone-number" style="white-space: nowrap;">&nbsp;<?php echo $sitePhone; ?></a>
                         </h4>
                     </div>
                 </div>
@@ -45,7 +45,7 @@ $whatsappUrl = 'https://wa.me/' . preg_replace('/\D+/', '', SITE_PHONE);
                     <div class="cont">
                         <span>send us email</span>
                         <h4>
-                            <a href="mailto:<?php echo SITE_EMAIL; ?>"><?php echo SITE_EMAIL; ?></a>
+                            <a href="mailto:<?php echo $siteEmail; ?>"><?php echo $siteEmail; ?></a>
                         </h4>
                     </div>
                 </div>
@@ -57,7 +57,7 @@ $whatsappUrl = 'https://wa.me/' . preg_replace('/\D+/', '', SITE_PHONE);
                     <div class="single-footer-widget">
                         <div class="footer-contact-image bg-cover" style="background-image: url(assets/img/home-2/vutta.jpg);">
                             <div class="footer-contact-content">
-                                <h3> QR <?php echo SITE_NAME; ?></h3>
+                                <h3> QR <?php echo $sitename; ?></h3>
                             </div>
                         </div>
                     </div>
@@ -104,7 +104,7 @@ $whatsappUrl = 'https://wa.me/' . preg_replace('/\D+/', '', SITE_PHONE);
         </div>
         <div class="footer-bottom pb-0 d-flex justify-content-between mobile-credit">
             <div class="footer-wrapper">
-                <p>&copy;<?php echo date('Y'); ?> <span><?php echo SITE_NAME; ?></span>, All Rights Reserved.</p>
+                <p>&copy;<?php echo date('Y'); ?> <span><?php echo $sitename; ?></span>, All Rights Reserved.</p>
             </div>
             <div class="footer-wrapper z-3">
                 <a href="https://crescitasoftware.com" target="_blank" rel="noopener noreferrer"><p>Created by Crescita Software</p></a>

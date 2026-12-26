@@ -47,7 +47,7 @@
                                     <div class="cont">
                                         <span>call for details</span>
                                         <h3>
-                                            <a href="tel:<?php echo SITE_PHONE; ?>"><?php echo SITE_PHONE; ?></a>
+                                            <a href="tel:<?php echo $sitePhone; ?>"><?php echo $sitePhone; ?></a>
                                         </h3>
                                     </div>
                                 </div>
@@ -58,7 +58,7 @@
                                     <div class="cont">
                                         <span>send us email</span>
                                         <h3>
-                                            <a href="mailto:<?php echo SITE_EMAIL; ?>"><?php echo SITE_EMAIL; ?></a>
+                                            <a href="mailto:<?php echo $siteEmail; ?>"><?php echo $siteEmail; ?></a>
                                         </h3>
                                     </div>
                                 </div>
@@ -75,7 +75,7 @@
                                     <div class="cont">
                                         <span>our address</span>
                                         <h3>
-                                            <?php echo SITE_ADDRESS; ?>
+                                            <?php echo $siteAddress; ?>
                                         </h3>
                                     </div>
                                 </div>

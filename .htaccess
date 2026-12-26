@@ -1,14 +1,21 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
+<<<<<<< HEAD
     RewriteBase /
 
     # Front Controller: Pass through existing assets and admin
 
     # Allow direct access to existing files, static assets, and admin
+=======
+>>>>>>> upstream/master
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [L]
 
+<<<<<<< HEAD
     # Front Controller rewrite
     RewriteRule ^(.*)$ index.php [QSA,L]
+=======
+    RewriteRule ^ index.php [QSA,L]
+>>>>>>> upstream/master
 </IfModule>

@@ -1,4 +1,4 @@
-﻿<!-- Hero Section-2 Start -->
+<!-- Hero Section-2 Start -->
 <section class="hero-section hero-2 fix">
     <div class="hero-portfolio-revealing-slider">
         <div class="hero-portfolio-revealing-slider-slides">

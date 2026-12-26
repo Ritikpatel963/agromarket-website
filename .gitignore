@@ -1,7 +1,27 @@
-# Agent directories
-.agents/
-agent/
+.env
+.env.*
+!.env.example
+config.local.php
 
-# Markdown documentation
-*.md
-**/*.md
+/vendor/
+
+/assets/uploads/*
+!/assets/uploads/.gitkeep
+
+*.log
+/logs/
+/tmp/
+/cache/
+/sessions/
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+.idea/
+.vscode/
+*.code-workspace
+.history/
+
+/.phpunit.cache/
+/coverage/

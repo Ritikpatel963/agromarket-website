@@ -3,8 +3,11 @@
 namespace App;
 
 use PDO;
+<<<<<<< HEAD
 use PDOException;
 use RuntimeException;
+=======
+>>>>>>> upstream/master
 
 class Database
 {
@@ -13,6 +16,7 @@ class Database
 
     private function __construct()
     {
+<<<<<<< HEAD
         $config = require __DIR__ . '/../config/config.local.php';
         $host = $config['mysql_host'] ?? getenv('AGROMARKET_MYSQL_HOST') ?: '127.0.0.1';
         $database = $config['mysql_database'] ?? getenv('AGROMARKET_MYSQL_DATABASE') ?: 'agromarket';
@@ -44,6 +48,9 @@ class Database
         } catch (PDOException $exception) {
             throw new RuntimeException('MySQL connection failed. Check database settings and permissions.', 0, $exception);
         }
+=======
+        $this->connection = \getDB();
+>>>>>>> upstream/master
     }
 
     public static function getInstance(): self
