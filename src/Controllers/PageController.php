@@ -58,8 +58,6 @@ class PageController
     {
         view('project-details', ['pageTitle' => 'Project Details']);
     }
-<<<<<<< HEAD
-=======
 
     public function checkout(): void
     {
@@ -80,5 +78,4 @@ class PageController
     {
         view('shop-grid', ['pageTitle' => 'Shop']);
     }
->>>>>>> upstream/master
 }

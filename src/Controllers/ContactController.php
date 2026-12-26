@@ -2,11 +2,8 @@
 
 namespace App\Controllers;
 
-<<<<<<< HEAD
-=======
 use PHPMailer\PHPMailer\Exception as PHPMailerException;
 use PHPMailer\PHPMailer\PHPMailer;
->>>>>>> upstream/master
 use PDOException;
 use RuntimeException;
 
@@ -100,10 +97,6 @@ class ContactController
             $respond(false, 'We could not save your message right now. Please try again later.', 503);
         }
 
-<<<<<<< HEAD
-        $respond(true, 'Thank you. Your message has been sent successfully.');
-    }
-=======
         try {
             $this->sendNotification($name, $email, $subject);
         } catch (PHPMailerException|RuntimeException $e) {
@@ -171,5 +164,4 @@ class ContactController
 
         $mail->send();
     }
->>>>>>> upstream/master
 }

@@ -13,11 +13,7 @@ class SitemapController
         header('Content-Type: application/xml; charset=utf-8');
         header('Cache-Control: public, max-age=3600');
 
-<<<<<<< HEAD
-        $baseUrl = rtrim(SITE_URL, '/');
-=======
         $baseUrl = rtrim($GLOBALS['siteUrl'], '/');
->>>>>>> upstream/master
         $today = gmdate('Y-m-d');
 
         $urls = [

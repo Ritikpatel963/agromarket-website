@@ -28,15 +28,8 @@ class Database
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES => false,
                 PDO::ATTR_TIMEOUT => 5,
-            ];
-
-            if (defined('Pdo\\MySql::ATTR_FOUND_ROWS')) {
-                $options[\Pdo\MySql::ATTR_FOUND_ROWS] = true;
-            } elseif (defined('PDO::MYSQL_ATTR_FOUND_ROWS')) {
-                $options[PDO::MYSQL_ATTR_FOUND_ROWS] = true;
-            }
-
-            $this->connection = new PDO($dsn, AGROMARKET_MYSQL_USERNAME, AGROMARKET_MYSQL_PASSWORD, $options);
+                \Pdo\MySql::ATTR_FOUND_ROWS => true,
+            ]);
             $this->connection->exec("SET time_zone = '+00:00'");
         } catch (PDOException $exception) {
             throw new RuntimeException('Admin MySQL connection failed. Check the database settings and access permissions.', 0, $exception);

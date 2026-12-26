@@ -40,8 +40,6 @@ class Router
     {
         $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
         $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
-<<<<<<< HEAD
-=======
         $uri = is_string($uri) ? $uri : '/';
 
         $basePath = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php'));
@@ -50,7 +48,6 @@ class Router
             $uri = substr($uri, strlen($basePath));
         }
 
->>>>>>> upstream/master
         $uri = '/' . trim($uri, '/');
         if ($uri === '//') {
             $uri = '/';

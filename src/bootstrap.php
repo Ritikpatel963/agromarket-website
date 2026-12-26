@@ -3,27 +3,11 @@
  * Application Bootstrap & Helper Functions
  */
 
-<<<<<<< HEAD
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    ini_set('session.cookie_httponly', '1');
-    ini_set('session.use_strict_mode', '1');
-    ini_set('session.cookie_samesite', 'Lax');
-    if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
-        ini_set('session.cookie_secure', '1');
-    }
-    session_start();
-}
-
-// Load Application Configuration
-require_once dirname(__DIR__) . '/config/config.php';
-
-=======
 // Load Application Configuration
 require_once dirname(__DIR__) . '/config/config.php';
 
 
 
->>>>>>> upstream/master
 // PSR-4 Style Autoloader for App namespace
 spl_autoload_register(function ($class) {
     $prefix = 'App\\';
@@ -68,11 +52,7 @@ if (!function_exists('e')) {
 if (!function_exists('pageTitle')) {
     function pageTitle(string $title): string
     {
-<<<<<<< HEAD
-        return htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . ' | ' . SITE_NAME;
-=======
         return htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . ' | ' . $GLOBALS['config']['site']['name'];
->>>>>>> upstream/master
     }
 }
 
